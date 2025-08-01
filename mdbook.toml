@@ -1,0 +1,29 @@
+name = "mdBook"
+type = "cli"
+
+[platform.linux]
+download-file = "mdbook-v{version}-{arch}-unknown-linux-{libc}.tar.gz"
+
+[platform.macos]
+download-file = "mdbook-v{version}-{arch}-apple-darwin.tar.gz"
+
+[platform.windows]
+download-file = "mdbook-v{version}-{arch}-pc-windows-msvc.zip"
+
+[install]
+download-url = "https://github.com/rust-lang/mdBook/releases/download/v{version}/{download_file}"
+
+[install.arch]
+aarch64 = "aarch64"
+x86_64 = "x86_64"
+
+[install.exes]
+[install.exes.mdbook]
+exe-path = "mdbook"
+primary = true
+
+[resolve]
+git-url = "https://github.com/rust-lang/mdBook"
+
+[detect]
+version-files = [".mdbook-version"]
